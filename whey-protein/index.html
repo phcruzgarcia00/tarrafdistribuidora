@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Whey Protein - Tarraf Distribuidora</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    /* ===== RESET & GLOBAL STYLES ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background-color: #fff;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 clamp(10px, 4vw, 20px);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ===== PALETA DE CORES ===== */
+    :root {
+      --primary: #1a5276;
+      --primary-light: #3498db;
+      --secondary: #ffffff;
+      --accent: #f1c40f;
+      --gray: #f5f5f5;
+      --dark-gray: #333;
+      --light-blue: #eaf2f8;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      padding: 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .header-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.8rem 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo img {
+      width: 50px;
+      height: 50px;
+      object-fit: contain;
+    }
+
+    .logo h1 {
+      color: white;
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 1.5rem;
+      margin: 0;
+      padding: 0;
+      align-items: center;
+    }
+
+    nav a {
+      color: white;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: color 0.3s ease;
+      padding: 8px 0;
+      position: relative;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* ===== MENU DROPDOWN (DESKTOP) ===== */
+    .menu-item {
+      position: relative;
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: white;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+      border-radius: 8px;
+      padding: 1.5rem;
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-10px);
+      transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+      min-width: 280px;
+    }
+
+    .dropdown-menu.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .menu-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 0.8rem;
+    }
+
+    .menu-list a {
+      display: block;
+      padding: 0.6rem;
+      color: var(--primary);
+      font-weight: 600;
+      border-radius: 6px;
+      transition: background 0.2s, color 0.2s;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .menu-list a:hover,
+    .menu-list a:focus {
+      background: var(--light-blue);
+      outline: 2px solid var(--primary-light);
+      outline-offset: 2px;
+    }
+
+    /* ===== NOVO MENU MOBILE: SIDEBAR ===== */
+    .mobile-menu-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(2px);
+      z-index: 2000;
+      display: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .mobile-menu-overlay.active {
+      display: block;
+      opacity: 1;
+    }
+
+    .mobile-menu {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 85%;
+      max-width: 320px;
+      height: 100%;
+      background: var(--primary);
+      color: white;
+      z-index: 2001;
+      transform: translateX(100%);
+      transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+      padding: 2rem 1.5rem;
+      overflow-y: auto;
+    }
+
+    .mobile-menu.active {
+      transform: translateX(0);
+    }
+
+    .close-mobile-menu {
+      position: absolute;
+      top: 1.2rem;
+      right: 1.2rem;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.8rem;
+      cursor: pointer;
+    }
+
+    .mobile-nav {
+      list-style: none;
+      margin-top: 2rem;
+    }
+
+    .mobile-nav > li {
+      margin-bottom: 1.2rem;
+    }
+
+    .mobile-nav a,
+    .mobile-nav button {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      color: white;
+      font-size: 1.2rem;
+      font-weight: 600;
+      background: none;
+      border: none;
+      padding: 0.6rem 0;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .mobile-submenu {
+      list-style: none;
+      margin-top: 0.8rem;
+      padding-left: 1.2rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+    }
+
+    .mobile-submenu.open {
+      max-height: 500px;
+      padding-left: 1.2rem;
+    }
+
+    .mobile-submenu a {
+      font-size: 1rem;
+      font-weight: normal;
+      padding: 0.5rem 0;
+      color: rgba(255,255,255,0.9);
+    }
+
+    .mobile-submenu a:hover {
+      color: var(--accent);
+    }
+
+    .arrow {
+      transition: transform 0.3s ease;
+    }
+
+    .arrow.open {
+      transform: rotate(90deg);
+    }
+
+    /* ===== RESTANTE DO ESTILO DA PÁGINA WHEY ===== */
+    .whey-products {
+      padding: 5rem 2rem;
+      background-color: white;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.2rem;
+      color: var(--primary);
+      margin-bottom: 3rem;
+      position: relative;
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 4px;
+      background: var(--primary-light);
+      margin: 1rem auto;
+      border-radius: 2px;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    .product-img {
+      height: 220px;
+      background: var(--light-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .product-img img {
+      max-height: 180px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .product-info {
+      padding: 1.5rem;
+      text-align: center;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-info h3 {
+      font-size: 1.4rem;
+      color: var(--primary);
+      margin-bottom: 0.8rem;
+    }
+
+    .product-desc {
+      font-size: 0.95rem;
+      color: #666;
+      margin-bottom: 1.2rem;
+      flex-grow: 1;
+    }
+
+    .product-price {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 1.2rem;
+    }
+
+    .product-flavors {
+      margin: 1rem 0;
+      text-align: left;
+    }
+
+    .flavor-label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--primary);
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .flavors-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+    }
+
+    .flavor-item {
+      background: var(--light-blue);
+      color: var(--primary);
+      padding: 0.3rem 0.7rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1px solid #d6eaf8;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--primary);
+      color: white;
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    .footer-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      gap: 2rem;
+    }
+
+    .footer-left {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      text-align: center;
+    }
+
+    .footer-left img {
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+    }
+
+    .footer-left p {
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    .footer-center p {
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    .footer-center a {
+      color: #ddd;
+      text-decoration: underline;
+      transition: color 0.3s ease;
+    }
+
+    .footer-center a:hover {
+      color: var(--accent);
+    }
+
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .social-icons a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 0;
+      height: 0px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+      color: rgb(190, 24, 24);
+      font-size: 2.5rem;
+      transition: background 0.3s ease, transform 0.3s ease;
+    }
+
+    /* Estilo específico para o ícone do Instagram */
+.social-icons a.instagram-link {
+  color: transparent !important; /* torna a cor padrão invisível */
+}
+
+.social-icons a.instagram-link i {
+  background: radial-gradient(circle at 30% 107%, 
+    #fdf497 0%, 
+    #fdf497 5%, 
+    #fd5949 45%, 
+    #d6249f 60%, 
+    #285AEB 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+}
+
+    .social-icons a:hover {
+      background: var(--primary-light);
+      transform: scale(1.1);
+    }
+
+    .copyright {
+      margin-top: 2rem;
+      font-size: 0.85rem;
+      color: #ddd;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      .mobile-menu-btn {
+        display: block;
+      }
+
+      nav ul {
+        display: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .footer-container {
+        flex-direction: column;
+        gap: 1.5rem;
+        text-align: center;
+      }
+
+      .hero h2 {
+        font-size: 1.7rem;
+      }
+
+      .products-grid,
+      .reps-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container header-container">
+      <div class="logo">
+        <a href="../index.html"><img src="logo.PNG" alt="Tarraf Distribuidora"></a>
+        <h1>Tarraf Distribuidora</h1>
+      </div>
+      <nav aria-label="Navegação principal">
+        <ul>
+          <li><a href="../index.html#home">Home</a></li>
+          <li><a href="../index.html#about">Sobre Nós</a></li>
+          <li class="menu-item">
+            <a href="#" id="trigger-produtos">Produtos</a>
+            <div class="dropdown-menu" id="dropdown-produtos" hidden>
+              <ul class="menu-list">
+                <li><a href="../whey-protein/index.html">Whey</a></li>
+                <li><a href="../creatina/index.html">Creatina</a></li>
+                <li><a href="../pre-treino/index.html">Pré-Treino</a></li>
+                <li><a href="../albumina/index.html">Albumina</a></li>
+                <li><a href="../bcaa/index.html">BCAA</a></li>
+                <li><a href="../vitaminas/index.html">Vitaminas</a></li>
+                <li><a href="../aminoacidos/index.html">Aminoácidos</a></li>
+                <li><a href="../barras-snacks/index.html">Barras & Snacks</a></li>
+                <li><a href="../hidratacao/index.html">Hidratação</a></li>
+                <li><a href="../outros/index.html">Outros</a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="menu-item">
+            <a href="#" id="trigger-marcas">Marcas</a>
+            <div class="dropdown-menu" id="dropdown-marcas" hidden>
+              <ul class="menu-list">
+                <li><a href="../integral/index.html">Integral Médica</a></li>
+                <li><a href="../max/index.html">Max Titanium</a></li>
+                <li><a href="../growth/index.html">Growth Supplements</a></li>
+                <li><a href="../optimum/index.html">Optimum Nutrition</a></li>
+                <li><a href="../essential/index.html">Essential Nutrition</a></li>
+                <li><a href="../probiotica/index.html">Probiótica</a></li>
+                <li><a href="../athletica/index.html">Athletica Nutrition</a></li>
+                <li><a href="../outros-marcas/index.html">Outras</a></li>
+              </ul>
+            </div>
+          </li>
+          <li><a href="../index.html#representatives">Contato</a></li>
+        </ul>
+      </nav>
+      <button class="mobile-menu-btn" aria-label="Abrir menu">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- OVERLAY E MENU MOBILE -->
+  <div class="mobile-menu-overlay" id="mobile-menu-overlay">
+    <div class="mobile-menu" id="mobile-menu">
+      <button class="close-mobile-menu" aria-label="Fechar menu">
+        <i class="fas fa-times"></i>
+      </button>
+      <ul class="mobile-nav">
+        <li><a href="../index.html#home">Home</a></li>
+        <li><a href="../index.html#about">Sobre Nós</a></li>
+        <li>
+          <button class="submenu-toggle" data-target="produtos-sub">
+            Produtos <i class="fas fa-chevron-right arrow" id="arrow-produtos"></i>
+          </button>
+          <ul class="mobile-submenu" id="produtos-sub">
+            <li><a href="../whey-protein/index.html">Whey</a></li>
+            <li><a href="../creatina/index.html">Creatina</a></li>
+            <li><a href="../pre-treino/index.html">Pré-Treino</a></li>
+            <li><a href="../albumina/index.html">Albumina</a></li>
+            <li><a href="../bcaa/index.html">BCAA</a></li>
+            <li><a href="../vitaminas/index.html">Vitaminas</a></li>
+            <li><a href="../aminoacidos/index.html">Aminoácidos</a></li>
+            <li><a href="../barras-snacks/index.html">Barras & Snacks</a></li>
+            <li><a href="../hidratacao/index.html">Hidratação</a></li>
+            <li><a href="../outros/index.html">Outros</a></li>
+          </ul>
+        </li>
+        <li>
+          <button class="submenu-toggle" data-target="marcas-sub">
+            Marcas <i class="fas fa-chevron-right arrow" id="arrow-marcas"></i>
+          </button>
+          <ul class="mobile-submenu" id="marcas-sub">
+            <li><a href="../integral/index.html">Integral Médica</a></li>
+            <li><a href="../max/index.html">Max Titanium</a></li>
+            <li><a href="../growth/index.html">Growth Supplements</a></li>
+            <li><a href="../optimum/index.html">Optimum Nutrition</a></li>
+            <li><a href="../essential/index.html">Essential Nutrition</a></li>
+            <li><a href="../probiotica/index.html">Probiótica</a></li>
+            <li><a href="../athletica/index.html">Athletica Nutrition</a></li>
+            <li><a href="../outros-marcas/index.html">Outras</a></li>
+          </ul>
+        </li>
+        <li><a href="../index.html#representatives">Contato</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- PRODUTOS WHEY -->
+  <section class="whey-products">
+    <div class="container">
+      <h2 class="section-title">Nossos Produtos Whey Protein</h2>
+      <div class="products-grid">
+        <!-- Product 1 -->
+        <div class="product-card">
+          <div class="product-img">
+            <img src="WHEY-Photoroom.png" alt="Whey Protein Concentrado Integral Médica">
+          </div>
+          <div class="product-info">
+            <h3>Whey Protein Concentrado</h3>
+            <p class="product-desc">Fonte rica de proteína com alto valor biológico, ideal para recuperação muscular pós-treino.</p>
+            <div class="product-flavors">
+              <span class="flavor-label">Sabores:</span>
+              <div class="flavors-list">
+                <span class="flavor-item">Chocolate</span>
+                <span class="flavor-item">Baunilha</span>
+                <span class="flavor-item">Morango</span>
+              </div>
+            </div>
+            <div class="product-price">R$ 129,90</div>
+          </div>
+        </div>
+        
+        <!-- Product 2 -->
+        <div class="product-card">
+          <div class="product-img">
+            <img src="WHEY - GROTH-Photoroom.png" alt="Whey Protein Isolado Growth">
+          </div>
+          <div class="product-info">
+            <h3>Whey Protein Isolado</h3>
+            <p class="product-desc">Proteína pura com mínimo de gordura e lactose, perfeita para dietas restritivas.</p>
+            <div class="product-flavors">
+              <span class="flavor-label">Sabores:</span>
+              <div class="flavors-list">
+                <span class="flavor-item">Chocolate</span>
+                <span class="flavor-item">Cookies & Cream</span>
+                <span class="flavor-item">Café</span>
+              </div>
+            </div>
+            <div class="product-price">R$ 189,90</div>
+          </div>
+        </div>
+        
+        <!-- Product 3 -->
+        <div class="product-card">
+          <div class="product-img">
+            <img src="WHEY MAX-Photoroom.png" alt="Whey Protein Hidrolisado Max Titanium">
+          </div>
+          <div class="product-info">
+            <h3>Whey Protein Hidrolisado</h3>
+            <p class="product-desc">Proteína pré-digerida para absorção ultra-rápida, ideal para atletas de alto desempenho.</p>
+            <div class="product-flavors">
+              <span class="flavor-label">Sabores:</span>
+              <div class="flavors-list">
+                <span class="flavor-item">Chocolate</span>
+                <span class="flavor-item">Baunilha</span>
+                <span class="flavor-item">Morango</span>
+                <span class="flavor-item">Pistache</span>
+              </div>
+            </div>
+            <div class="product-price">R$ 249,90</div>
+          </div>
+        </div>
+        
+        <!-- Product 4 -->
+        <div class="product-card">
+          <div class="product-img">
+            <img src="WHEY NUTRI-Photoroom.png" alt="Whey Zero Lactose Essential">
+          </div>
+          <div class="product-info">
+            <h3>Whey Protein Zero Lactose</h3>
+            <p class="product-desc">Fórmula especial para intolerantes à lactose, mantendo todos os benefícios do whey protein.</p>
+            <div class="product-flavors">
+              <span class="flavor-label">Sabores:</span>
+              <div class="flavors-list">
+                <span class="flavor-item">Chocolate</span>
+                <span class="flavor-item">Baunilha</span>
+                <span class="flavor-item">Natural</span>
+              </div>
+            </div>
+            <div class="product-price">R$ 159,90</div>
+          </div>
+        </div>
+        
+        <!-- Product 5 -->
+        <div class="product-card">
+          <div class="product-img">
+            <img src="WHEY PARMA-Photoroom.png" alt="Whey Chocolate Parma">
+          </div>
+          <div class="product-info">
+            <h3>Whey Protein Sabor Baunilha</h3>
+            <p class="product-desc">Deliciosa opção com sabor de chocolate premium, perfeita para shakes e receitas.</p>
+            <div class="product-flavors">
+              <span class="flavor-label">Sabores:</span>
+              <div class="flavors-list">
+                <span class="flavor-item">Chocolate</span>
+                <span class="flavor-item">Chocolate Branco</span>
+                <span class="flavor-item">Avelã</span>
+              </div>
+            </div>
+            <div class="product-price">R$ 139,90</div>
+          </div>
+        </div>
+        
+        <!-- Product 6 -->
+        <div class="product-card">
+          <div class="product-img">
+            <img src="WHEY PROBIOTICA-Photoroom.png" alt="Whey Baunilha Probiótica">
+          </div>
+          <div class="product-info">
+            <h3>Whey Protein Sabor Chocolate</h3>
+            <p class="product-desc">Sabor suave e versátil, ideal para misturar com frutas e outros ingredientes.</p>
+            <div class="product-flavors">
+              <span class="flavor-label">Sabores:</span>
+              <div class="flavors-list">
+                <span class="flavor-item">Chocolate</span>
+                <span class="flavor-item">Baunilha</span>
+                <span class="flavor-item">Morango</span>
+                <span class="flavor-item">Coco</span>
+              </div>
+            </div>
+            <div class="product-price">R$ 139,90</div>            
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-container">
+      <div class="footer-left">
+        <img src="logo.PNG" alt="Tarraf Distribuidora">
+        <p>Tarraf Distribuidora</p>
+      </div>
+      <div class="footer-center">
+        <p><strong>SAC:</strong> <a href="mailto:sac@tarrafdistribuidora.com.br">sac@tarrafdistribuidora.com.br</a></p>
+      </div>
+      <div class="social-icons">
+  <a href="https://www.instagram.com/distribuidoratarraf?utm_source=ig_web_button_share_sheet&igsh=bGQ1eXRlYnYwMTJl" 
+     target="_blank" rel="noopener" class="instagram-link">
+    <i class="fab fa-instagram"></i>
+  </a>
+</div>
+    </div>
+    <div class="copyright">
+      Tarraf Distribuidora Produtos Alimentícios LTDA - Todos os direitos reservados - CNPJ 11.111.111/0001-01<br>
+      Av. Bady Bassit, 4270, Vila Nossa Sra. Aparecida - São José do Rio Preto - SP - CEP 11111-111
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Desktop dropdowns
+      function initDesktopMenu(triggerId, dropdownId) {
+        const trigger = document.getElementById(triggerId);
+        const dropdown = document.getElementById(dropdownId);
+        if (!trigger || !dropdown) return;
+
+        let isOpen = false;
+        const open = () => {
+          dropdown.hidden = false;
+          dropdown.classList.add('show');
+          trigger.setAttribute('aria-expanded', 'true');
+          isOpen = true;
+        };
+        const close = () => {
+          dropdown.classList.remove('show');
+          setTimeout(() => { dropdown.hidden = true; }, 300);
+          trigger.setAttribute('aria-expanded', 'false');
+          isOpen = false;
+        };
+
+        if (!('ontouchstart' in window || navigator.maxTouchPoints)) {
+          let timeout;
+          trigger.addEventListener('mouseenter', () => {
+            clearTimeout(timeout);
+            timeout = setTimeout(open, 150);
+          });
+          trigger.addEventListener('mouseleave', () => {
+            clearTimeout(timeout);
+            timeout = setTimeout(close, 150);
+          });
+          dropdown.addEventListener('mouseenter', () => clearTimeout(timeout));
+          dropdown.addEventListener('mouseleave', close);
+        }
+      }
+
+      initDesktopMenu('trigger-produtos', 'dropdown-produtos');
+      initDesktopMenu('trigger-marcas', 'dropdown-marcas');
+
+      // Mobile sidebar
+      const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+      const closeMenuBtn = document.querySelector('.close-mobile-menu');
+      const overlay = document.getElementById('mobile-menu-overlay');
+      const mobileMenu = document.getElementById('mobile-menu');
+
+      const openMobileMenu = () => {
+        overlay.classList.add('active');
+        mobileMenu.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      };
+
+      const closeMobileMenu = () => {
+        overlay.classList.remove('active');
+        mobileMenu.classList.remove('active');
+        document.body.style.overflow = '';
+        document.querySelectorAll('.mobile-submenu').forEach(el => {
+          el.classList.remove('open');
+        });
+        document.querySelectorAll('.arrow').forEach(el => {
+          el.classList.remove('open');
+        });
+      };
+
+      mobileMenuBtn?.addEventListener('click', openMobileMenu);
+      closeMenuBtn?.addEventListener('click', closeMobileMenu);
+      overlay?.addEventListener('click', (e) => {
+        if (e.target === overlay) closeMobileMenu();
+      });
+
+      document.querySelectorAll('.submenu-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-target');
+          const submenu = document.getElementById(targetId);
+          const arrow = btn.querySelector('.arrow');
+          submenu.classList.toggle('open');
+          arrow.classList.toggle('open');
+        });
+      });
+
+      document.querySelectorAll('.mobile-nav a').forEach(link => {
+        link.addEventListener('click', closeMobileMenu);
+      });
+    });
+  </script>
+
+</body>
+</html>
